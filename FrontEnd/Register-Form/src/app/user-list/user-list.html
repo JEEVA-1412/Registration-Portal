@@ -1,0 +1,53 @@
+<div class="card shadow-lg border-0 rounded-3 mt-5">
+  <div class="card-header bg-dark text-white text-center py-3">
+    <h4 class="mb-0">Registered Users</h4>
+  </div>
+  <div class="card-body p-4">
+    <table class="table table-bordered text-center">
+      <thead class="table-dark">
+        <tr>
+          <th>Id</th>
+          <th>First Name</th>
+          <th>Last Name</th>
+          <th>Age</th>
+          <th>Gender</th>
+          <th>Date of Birth</th>
+          <th>Date of Join</th>
+          <th>Degree</th>
+          <th>Email</th>
+          <th>Phone</th>
+          <th>Address</th>
+          <th>City</th>
+          <th>State</th>
+          <th>Country</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let user of users">
+          <td>{{ user.id }}</td>
+          <td>{{ user.firstName }}</td>
+          <td>{{ user.lastName }}</td>
+          <td>{{ user.age }}</td>
+          <td>{{ user.gender }}</td>
+          <td>{{ user.dateOfBirth }}</td>
+          <td>{{ user.dateOfJoin }}</td>
+          <td>{{ user.degree }}</td>
+          <td>{{ user.email }}</td>
+          <td>{{ user.phone }}</td>
+          <td>{{ user.address }}</td>
+          <td>{{ user.city }}</td>
+          <td>{{ user.state }}</td>
+          <td>{{ user.country }}</td>
+          <td>
+            <div class="btn-group" role="group" >
+              <button class="btn btn-outline-info btn-sm me-2" (click)="onView(user.id)">View</button>
+              <button class="btn btn-outline-warning btn-sm me-2" (click)="onEdit(user)">Edit</button>
+              <button class="btn btn-outline-danger btn-sm" (click)="onDelete(user.id)">Delete</button>
+            </div>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
